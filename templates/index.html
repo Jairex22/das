@@ -1,0 +1,13 @@
+﻿{{define "content"}}
+<h2>Productos</h2>
+<ul>
+{{range .}}
+<li>
+<img src="{{.Image}}" width="100">
+<strong>{{.Name}}</strong> - ${{.Price}}
+<a href="/cart/add?id={{.ID}}">Agregar al carrito</a>
+<a href="/product?id={{.ID}}">Ver</a>
+</li>
+{{end}}
+</ul>
+{{end}}

@@ -1,0 +1,7 @@
+﻿[
+  { "id": 1, "name": "Camiseta Roja", "price": 19.99, "image": "https://via.placeholder.com/200x200?text=Camiseta+Roja" },
+  { "id": 2, "name": "Pantalón Azul", "price": 39.99, "image": "https://via.placeholder.com/200x200?text=Pantalon+Azul" },
+  { "id": 3, "name": "Gorra Negra", "price": 14.99, "image": "https://via.placeholder.com/200x200?text=Gorra+Negra" },
+  { "id": 4, "name": "Zapatos Blancos", "price": 49.99, "image": "https://via.placeholder.com/200x200?text=Zapatos+Blancos" },
+  { "id": 5, "name": "Chaqueta Verde", "price": 59.99, "image": "https://via.placeholder.com/200x200?text=Chaqueta+Verde" }
+]

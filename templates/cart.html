@@ -1,0 +1,13 @@
+﻿{{define "content"}}
+<h2>Carrito</h2>
+{{if eq (len .) 0}}
+<p>El carrito está vacío.</p>
+{{else}}
+<ul>
+{{range .}}
+<li>{{.Name}} - ${{.Price}}</li>
+{{end}}
+</ul>
+{{end}}
+<a href="/">Volver a Productos</a>
+{{end}}
