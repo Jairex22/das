@@ -2,71 +2,61 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Sistema Solar VR Deluxe</title>
+  <title>Museo de Dinosaurios VR Deluxe</title>
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
 </head>
 <body>
-<a-scene background="color: black">
+<a-scene background="color: #e0e0e0">
 
   <!-- Cámara con look-controls y WASD -->
-  <a-entity camera look-controls wasd-controls position="0 1.6 15"></a-entity>
+  <a-entity camera look-controls wasd-controls position="0 1.6 10"></a-entity>
 
-  <!-- Música espacial -->
+  <!-- Música ambiental -->
   <a-sound src="https://cdn.aframe.io/basic-guide/audio/backgroundnoise.wav" autoplay="true" loop="true" volume="0.2"></a-sound>
 
-  <!-- Fondo de estrellas -->
-  <a-sky src="https://cdn.pixabay.com/photo/2016/11/29/02/38/space-1867270_960_720.jpg" rotation="0 -90 0"></a-sky>
+  <!-- Piso -->
+  <a-plane rotation="-90 0 0" width="40" height="40" color="#d9d3b3"></a-plane>
 
-  <!-- Sol -->
-  <a-sphere position="0 2 -10" radius="2" color="#FFD700" emissive="#FFD700">
-    <a-animation attribute="rotation" to="0 360 0" dur="60000" repeat="indefinite"></a-animation>
-    <a-entity text="value: Sol; color: white; align: center" position="0 3 0" visible="false"></a-entity>
-  </a-sphere>
+  <!-- Paredes de museo -->
+  <a-box position="0 2 -20" depth="0.5" height="4" width="40" color="#ffffff"></a-box>
+  <a-box position="-20 2 0" depth="40" height="4" width="0.5" color="#ffffff"></a-box>
+  <a-box position="20 2 0" depth="40" height="4" width="0.5" color="#ffffff"></a-box>
 
-  <!-- Planetas con texturas y animación de rotación -->
-  <!-- Mercurio -->
-  <a-sphere class="planet" position="-5 2 -10" radius="0.3" src="https://cdn.pixabay.com/photo/2013/07/12/15/42/mercury-150516_960_720.png">
-    <a-animation attribute="rotation" to="0 360 0" dur="20000" repeat="indefinite"></a-animation>
-    <a-entity text="value: Mercurio; color: white; align: center" position="0 0.5 0" visible="false"></a-entity>
-  </a-sphere>
+  <!-- Dinosaurios (modelos 3D locales o placeholders) -->
+  <a-box class="dino" position="-10 0.5 -10" depth="2" height="1" width="1" color="#2E8B57">
+    <a-entity text="value: T-Rex; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+  </a-box>
 
-  <!-- Venus -->
-  <a-sphere class="planet" position="-3 2 -10" radius="0.5" src="https://cdn.pixabay.com/photo/2014/04/02/10/45/venus-308593_960_720.png">
-    <a-animation attribute="rotation" to="0 360 0" dur="30000" repeat="indefinite"></a-animation>
-    <a-entity text="value: Venus; color: white; align: center" position="0 0.5 0" visible="false"></a-entity>
-  </a-sphere>
+  <a-box class="dino" position="-5 0.5 -12" depth="1.5" height="1" width="1" color="#8B4513">
+    <a-entity text="value: Triceratops; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+  </a-box>
 
-  <!-- Tierra -->
-  <a-sphere class="planet" position="0 2 -10" radius="0.6" src="https://cdn.pixabay.com/photo/2012/03/01/00/58/earth-19857_960_720.png">
-    <a-animation attribute="rotation" to="0 360 0" dur="40000" repeat="indefinite"></a-animation>
-    <a-entity text="value: Tierra; color: white; align: center" position="0 0.8 0" visible="false"></a-entity>
-  </a-sphere>
+  <a-box class="dino" position="0 0.5 -8" depth="1" height="1" width="0.5" color="#FF6347">
+    <a-entity text="value: Velociraptor; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+  </a-box>
 
-  <!-- Marte -->
-  <a-sphere class="planet" position="2 2 -10" radius="0.4" src="https://cdn.pixabay.com/photo/2014/12/21/23/37/mars-57671_960_720.png">
-    <a-animation attribute="rotation" to="0 360 0" dur="35000" repeat="indefinite"></a-animation>
-    <a-entity text="value: Marte; color: white; align: center" position="0 0.5 0" visible="false"></a-entity>
-  </a-sphere>
+  <a-box class="dino" position="5 0.5 -12" depth="1.8" height="1" width="1" color="#4682B4">
+    <a-entity text="value: Stegosaurus; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+  </a-box>
 
-  <!-- Júpiter -->
-  <a-sphere class="planet" position="5 2 -10" radius="1" src="https://cdn.pixabay.com/photo/2014/12/21/23/37/jupiter-57677_960_720.png">
-    <a-animation attribute="rotation" to="0 360 0" dur="50000" repeat="indefinite"></a-animation>
-    <a-entity text="value: Júpiter; color: white; align: center" position="0 1 0" visible="false"></a-entity>
-  </a-sphere>
+  <a-box class="dino" position="10 0.5 -10" depth="2" height="1" width="1" color="#FFD700">
+    <a-entity text="value: Brachiosaurus; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+  </a-box>
 
-  <!-- Saturno -->
-  <a-ring class="planet" position="8 2 -10" radius-inner="0.9" radius-outer="1.2" color="#D2B48C" rotation="90 0 0">
-    <a-entity text="value: Saturno; color: white; align: center" position="0 1 0" visible="false"></a-entity>
-  </a-ring>
+  <!-- Spotlights sobre dinosaurios -->
+  <a-entity light="type: spot; intensity: 1; angle:45" position="-10 3 -10"></a-entity>
+  <a-entity light="type: spot; intensity: 1; angle:45" position="-5 3 -12"></a-entity>
+  <a-entity light="type: spot; intensity: 1; angle:45" position="0 3 -8"></a-entity>
+  <a-entity light="type: spot; intensity: 1; angle:45" position="5 3 -12"></a-entity>
+  <a-entity light="type: spot; intensity: 1; angle:45" position="10 3 -10"></a-entity>
 
-  <!-- Interacción para mostrar nombres -->
+  <!-- Interacción para mostrar información -->
   <script>
-    const planets = document.querySelectorAll('.planet');
-    planets.forEach((planet) => {
-      const label = planet.querySelector('a-entity[text]');
-      planet.addEventListener('mouseenter', () => { label.setAttribute('visible', true); });
-      planet.addEventListener('mouseleave', () => { label.setAttribute('visible', false); });
+    const dinos = document.querySelectorAll('.dino');
+    dinos.forEach((dino) => {
+      const label = dino.querySelector('a-entity[text]');
+      dino.addEventListener('mouseenter', () => { label.setAttribute('visible', true); });
+      dino.addEventListener('mouseleave', () => { label.setAttribute('visible', false); });
     });
   </script>
 
