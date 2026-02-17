@@ -2,86 +2,71 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Galería VR Profesional</title>
+  <title>Sistema Solar VR Deluxe</title>
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
 </head>
 <body>
-<a-scene background="color: #ECECEC">
+<a-scene background="color: black">
 
-  <!-- Cámara -->
-  <a-entity camera look-controls position="0 1.6 10"></a-entity>
+  <!-- Cámara con look-controls y WASD -->
+  <a-entity camera look-controls wasd-controls position="0 1.6 15"></a-entity>
 
-  <!-- Música ambiental -->
-  <a-sound src="https://cdn.aframe.io/basic-guide/audio/backgroundnoise.wav" autoplay="true" loop="true" volume="0.3"></a-sound>
+  <!-- Música espacial -->
+  <a-sound src="https://cdn.aframe.io/basic-guide/audio/backgroundnoise.wav" autoplay="true" loop="true" volume="0.2"></a-sound>
 
-  <!-- Luces generales -->
-  <a-entity light="type: ambient; intensity: 0.5"></a-entity>
-  <a-entity light="type: directional; intensity: 0.8" position="0 4 10"></a-entity>
+  <!-- Fondo de estrellas -->
+  <a-sky src="https://cdn.pixabay.com/photo/2016/11/29/02/38/space-1867270_960_720.jpg" rotation="0 -90 0"></a-sky>
 
-  <!-- Piso -->
-  <a-plane rotation="-90 0 0" width="60" height="20" color="#f0f0f0"></a-plane>
-
-  <!-- Paredes principales -->
-  <a-box position="0 2 0" depth="0.5" height="4" width="60" color="#ffffff"></a-box>
-  <a-box position="0 2 -20" depth="0.5" height="4" width="60" color="#ffffff"></a-box>
-  <a-box position="-30 2 -10" depth="20" height="4" width="0.5" color="#ffffff"></a-box>
-  <a-box position="30 2 -10" depth="20" height="4" width="0.5" color="#ffffff"></a-box>
-
-  <!-- Obras: Cuadros en la pared -->
-  <a-plane class="interactable" position="-20 2 -19.7" width="4" height="3" src="https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_960_720.jpg">
-    <a-entity text="value: Árbol Pintura; color: black; align: center" position="0 2 0.1" visible="false"></a-entity>
-  </a-plane>
-  <a-plane class="interactable" position="-10 2 -19.7" width="4" height="3" src="https://cdn.pixabay.com/photo/2017/01/06/19/15/aurora-1957074_960_720.jpg">
-    <a-entity text="value: Aurora Boreal; color: black; align: center" position="0 2 0.1" visible="false"></a-entity>
-  </a-plane>
-  <a-plane class="interactable" position="0 2 -19.7" width="4" height="3" src="https://cdn.pixabay.com/photo/2016/11/29/03/53/flowers-1868425_960_720.jpg">
-    <a-entity text="value: Flores; color: black; align: center" position="0 2 0.1" visible="false"></a-entity>
-  </a-plane>
-  <a-plane class="interactable" position="10 2 -19.7" width="4" height="3" src="https://cdn.pixabay.com/photo/2017/03/26/13/40/pastel-2178544_960_720.jpg">
-    <a-entity text="value: Pastel Art; color: black; align: center" position="0 2 0.1" visible="false"></a-entity>
-  </a-plane>
-  <a-plane class="interactable" position="20 2 -19.7" width="4" height="3" src="https://cdn.pixabay.com/photo/2016/03/09/09/17/flowers-1245610_960_720.jpg">
-    <a-entity text="value: Flores Rojas; color: black; align: center" position="0 2 0.1" visible="false"></a-entity>
-  </a-plane>
-  <a-plane class="interactable" position="30 2 -19.7" width="4" height="3" src="https://cdn.pixabay.com/photo/2014/11/21/17/29/rose-540123_960_720.jpg">
-    <a-entity text="value: Rosa; color: black; align: center" position="0 2 0.1" visible="false"></a-entity>
-  </a-plane>
-
-  <!-- Obras: Esculturas 3D simples -->
-  <a-sphere class="interactable" position="-20 1 -10" radius="1" color="#EF2D5E">
-    <a-entity text="value: Esfera Roja; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+  <!-- Sol -->
+  <a-sphere position="0 2 -10" radius="2" color="#FFD700" emissive="#FFD700">
+    <a-animation attribute="rotation" to="0 360 0" dur="60000" repeat="indefinite"></a-animation>
+    <a-entity text="value: Sol; color: white; align: center" position="0 3 0" visible="false"></a-entity>
   </a-sphere>
-  <a-cylinder class="interactable" position="-10 1 -10" radius="0.5" height="2" color="#4CC3D9">
-    <a-entity text="value: Cilindro Azul; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
-  </a-cylinder>
-  <a-box class="interactable" position="0 0.5 -10" depth="1" height="1" width="1" color="#FFC65D">
-    <a-entity text="value: Cubo Amarillo; color: black; align: center" position="0 1 0" visible="false"></a-entity>
-  </a-box>
-  <a-sphere class="interactable" position="10 1 -10" radius="1" color="#7BC8A4">
-    <a-entity text="value: Esfera Verde; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
+
+  <!-- Planetas con texturas y animación de rotación -->
+  <!-- Mercurio -->
+  <a-sphere class="planet" position="-5 2 -10" radius="0.3" src="https://cdn.pixabay.com/photo/2013/07/12/15/42/mercury-150516_960_720.png">
+    <a-animation attribute="rotation" to="0 360 0" dur="20000" repeat="indefinite"></a-animation>
+    <a-entity text="value: Mercurio; color: white; align: center" position="0 0.5 0" visible="false"></a-entity>
   </a-sphere>
-  <a-cylinder class="interactable" position="20 1 -10" radius="0.5" height="2" color="#F16745">
-    <a-entity text="value: Cilindro Naranja; color: black; align: center" position="0 1.5 0" visible="false"></a-entity>
-  </a-cylinder>
-  <a-box class="interactable" position="30 0.5 -10" depth="1" height="1" width="1" color="#FFD700">
-    <a-entity text="value: Cubo Dorado; color: black; align: center" position="0 1 0" visible="false"></a-entity>
-  </a-box>
 
-  <!-- Spotlights para resaltar esculturas -->
-  <a-entity light="type: spot; intensity: 1; angle:45" position="-20 4 -10" target="#"></a-entity>
-  <a-entity light="type: spot; intensity: 1; angle:45" position="-10 4 -10" target="#"></a-entity>
-  <a-entity light="type: spot; intensity: 1; angle:45" position="0 4 -10" target="#"></a-entity>
-  <a-entity light="type: spot; intensity: 1; angle:45" position="10 4 -10" target="#"></a-entity>
-  <a-entity light="type: spot; intensity: 1; angle:45" position="20 4 -10" target="#"></a-entity>
-  <a-entity light="type: spot; intensity: 1; angle:45" position="30 4 -10" target="#"></a-entity>
+  <!-- Venus -->
+  <a-sphere class="planet" position="-3 2 -10" radius="0.5" src="https://cdn.pixabay.com/photo/2014/04/02/10/45/venus-308593_960_720.png">
+    <a-animation attribute="rotation" to="0 360 0" dur="30000" repeat="indefinite"></a-animation>
+    <a-entity text="value: Venus; color: white; align: center" position="0 0.5 0" visible="false"></a-entity>
+  </a-sphere>
 
-  <!-- Interacción de texto -->
+  <!-- Tierra -->
+  <a-sphere class="planet" position="0 2 -10" radius="0.6" src="https://cdn.pixabay.com/photo/2012/03/01/00/58/earth-19857_960_720.png">
+    <a-animation attribute="rotation" to="0 360 0" dur="40000" repeat="indefinite"></a-animation>
+    <a-entity text="value: Tierra; color: white; align: center" position="0 0.8 0" visible="false"></a-entity>
+  </a-sphere>
+
+  <!-- Marte -->
+  <a-sphere class="planet" position="2 2 -10" radius="0.4" src="https://cdn.pixabay.com/photo/2014/12/21/23/37/mars-57671_960_720.png">
+    <a-animation attribute="rotation" to="0 360 0" dur="35000" repeat="indefinite"></a-animation>
+    <a-entity text="value: Marte; color: white; align: center" position="0 0.5 0" visible="false"></a-entity>
+  </a-sphere>
+
+  <!-- Júpiter -->
+  <a-sphere class="planet" position="5 2 -10" radius="1" src="https://cdn.pixabay.com/photo/2014/12/21/23/37/jupiter-57677_960_720.png">
+    <a-animation attribute="rotation" to="0 360 0" dur="50000" repeat="indefinite"></a-animation>
+    <a-entity text="value: Júpiter; color: white; align: center" position="0 1 0" visible="false"></a-entity>
+  </a-sphere>
+
+  <!-- Saturno -->
+  <a-ring class="planet" position="8 2 -10" radius-inner="0.9" radius-outer="1.2" color="#D2B48C" rotation="90 0 0">
+    <a-entity text="value: Saturno; color: white; align: center" position="0 1 0" visible="false"></a-entity>
+  </a-ring>
+
+  <!-- Interacción para mostrar nombres -->
   <script>
-    const obras = document.querySelectorAll('.interactable');
-    obras.forEach((obra) => {
-      const label = obra.querySelector('a-entity[text]');
-      obra.addEventListener('mouseenter', () => { label.setAttribute('visible', true); });
-      obra.addEventListener('mouseleave', () => { label.setAttribute('visible', false); });
+    const planets = document.querySelectorAll('.planet');
+    planets.forEach((planet) => {
+      const label = planet.querySelector('a-entity[text]');
+      planet.addEventListener('mouseenter', () => { label.setAttribute('visible', true); });
+      planet.addEventListener('mouseleave', () => { label.setAttribute('visible', false); });
     });
   </script>
 
